@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #1a1a2e;
+  --text-primary: #00ff00;
+  --text-secondary: #00ffff;
+  --accent-1: #ff00ff;
+  --accent-2: #ffff00;
+  --accent-3: #ff0080;
+  --accent-4: #00ff80;
+  --accent-5: #0080ff;
+  --accent-6: #ff8000;
+  --border-color: #00ff00;
+  --shadow-color: rgba(0, 255, 0, 0.3);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f0f0f0;
+  --text-primary: #00aa00;
+  --text-secondary: #0088aa;
+  --accent-1: #ff00ff;
+  --accent-2: #ffdd00;
+  --accent-3: #ff0080;
+  --accent-4: #00ff80;
+  --accent-5: #0080ff;
+  --accent-6: #ff8000;
+  --border-color: #00aa00;
+  --shadow-color: rgba(0, 255, 0, 0.2);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent-1),
+    var(--accent-2),
+    var(--accent-4),
+    var(--accent-5),
+    var(--accent-6),
+    var(--accent-3),
+    var(--accent-1)
+  );
+  opacity: 0.22;
+  filter: blur(80px) saturate(140%);
+  animation: spin-rainbow 18s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Neon glow animation */
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px var(--accent-1), 0 0 20px var(--accent-2), 0 0 30px var(--accent-3);
+  }
+  50% {
+    text-shadow: 0 0 20px var(--accent-1), 0 0 40px var(--accent-2), 0 0 60px var(--accent-3);
+  }
+}
+
+@keyframes rainbow-border {
+  0% {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 10px var(--accent-1), inset 0 0 10px rgba(255, 0, 255, 0.3);
+  }
+  25% {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2), inset 0 0 10px rgba(255, 255, 0, 0.3);
+  }
+  50% {
+    border-color: var(--accent-4);
+    box-shadow: 0 0 10px var(--accent-4), inset 0 0 10px rgba(0, 255, 128, 0.3);
+  }
+  75% {
+    border-color: var(--accent-5);
+    box-shadow: 0 0 10px var(--accent-5), inset 0 0 10px rgba(0, 128, 255, 0.3);
+  }
+  100% {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 10px var(--accent-1), inset 0 0 10px rgba(255, 0, 255, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes spin-rainbow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+h1 {
+  animation: neon-glow 3s ease-in-out infinite;
+  margin: 20px 0;
+  font-size: 3em;
+}
+
+h2 {
+  animation: neon-glow 2.5s ease-in-out infinite;
+  margin: 15px 0;
+}
+
+h3 {
+  color: var(--text-secondary);
+  margin: 10px 0;
+}
+
+p {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+/* App container */
+.app-container {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-4));
+  color: var(--bg-primary);
+  border: 2px solid var(--accent-1);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px var(--accent-1);
+  font-family: 'Courier New', monospace;
+}
+
+.theme-toggle:hover {
+  box-shadow: 0 0 30px var(--accent-1), 0 0 50px var(--accent-2);
+  transform: scale(1.05);
+}
+
+/* Profile card */
+.profile-card {
+  border: 3px solid var(--border-color);
+  padding: 30px;
+  border-radius: 15px;
+  background: var(--bg-secondary);
+  animation: rainbow-border 4s linear infinite;
+  box-shadow: 0 0 20px var(--shadow-color), inset 0 0 20px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-primary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.skeleton-text {
+  height: 20px;
+  width: 100%;
+}
+
+.skeleton-title {
+  height: 30px;
+  width: 60%;
+  margin: 10px 0;
+}
+
+.skeleton-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 20px auto;
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-5));
+  color: var(--bg-primary);
+  border: 2px solid var(--accent-1);
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  margin: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px var(--accent-1);
+}
+
+button:hover {
+  box-shadow: 0 0 20px var(--accent-1), 0 0 40px var(--accent-2);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--accent-5);
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  margin: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 128, 255, 0.3);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 20px var(--accent-5);
+}
+
+/* Lists */
+ul {
+  list-style: none;
+  margin-left: 20px;
+}
+
+ul li {
+  margin: 8px 0;
+  padding: 8px 15px;
+  background: var(--bg-primary);
+  border-left: 3px solid var(--accent-4);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+ul li:hover {
+  background: var(--bg-secondary);
+  border-left-color: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-4);
+}
+
+/* Error message */
+.error-message {
+  background: rgba(255, 0, 128, 0.2);
+  border: 2px solid #ff0080;
+  color: #ff0080;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px;
+  text-align: center;
+  animation: neon-glow 2s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+  }
+  
+  .profile-card {
+    padding: 20px;
+  }
+  
+  .theme-toggle {
+    top: 10px;
+    right: 10px;
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
